@@ -1,6 +1,13 @@
 # Linux and SteamOS (Steam Deck, Steam Machine)
 
-**Status: written, never run.** Everything on this page is the intended procedure
+**Update 2026-12-05:** Open Raven has now been played with the gun on a docked Steam Deck
+(Desktop Mode), through a different route from the one on this page: the game draws the
+frame and reads the gun from a feed file, with no virtual pointer. What was done and what
+was found is in [../../OpenRaven/steamos/README.md](../../OpenRaven/steamos/README.md). The
+camera, the serial port and the Python set-up below are confirmed by that run; the
+`/dev/uinput` pointer and the X11 frame windows are still untested.
+
+**Status of this page: written, never run.** Everything on this page is the intended procedure
 and the list of things most likely to need fixing on the first real test. The Linux
 code paths were only checked for syntax and for the layout of the kernel structures
 they send.

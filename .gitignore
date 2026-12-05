@@ -8,3 +8,4 @@ captures/
 calibration*.json
 .venv/
 *.local.*
+logs/

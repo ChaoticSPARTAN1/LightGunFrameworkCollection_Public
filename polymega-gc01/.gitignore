@@ -20,3 +20,4 @@ pmgun-driver.log
 # packaged app and PyInstaller work files
 dist/
 build/
+logs/

@@ -66,7 +66,7 @@ the one console-specific piece the build needs from the demo ROM.
 |---|---|---|
 | NES demo | NES or Famicom, CRT television, Zapper, a flash cartridge | Or an emulator with Zapper support |
 | 32X demo | Genesis / Mega Drive with 32X, CRT television, Konami Justifier (blue gun), a flash cartridge | Or PicoDrive with the patch in `emulator-patch/` |
-| Polymega driver | A Polymega GC01 light gun and a Windows PC | Linux / SteamOS support is written but not yet run |
+| Polymega driver | A Polymega GC01 light gun and a Windows PC | SteamOS: Open Raven works in Desktop Mode on a docked Steam Deck (`OpenRaven/steamos/`); Gaming Mode not yet tested |
 | Building the NES ROM | The cc65 assembler | <https://cc65.github.io/> |
 | Building the 32X ROM | GNU tool chains for SH-2 (`sh-elf`) and 68000 (`m68k`) | See `sega-32x/README.md`; they are not included |
 

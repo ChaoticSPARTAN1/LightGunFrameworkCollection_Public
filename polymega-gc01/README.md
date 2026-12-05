@@ -9,8 +9,11 @@ ordinary PC monitor, outside the Polymega console:
   any game that can be aimed with the mouse pointer can be played with the gun.
   A ready-made profile for [Open Raven](https://github.com/wuzzy450/OpenRaven) is included.
 
-Windows is tested. Linux and SteamOS code is written but has not been run on real
-hardware yet (see [docs/steamos.md](docs/steamos.md)).
+Windows is tested. On SteamOS, Open Raven has been played with the gun on a docked Steam
+Deck in Desktop Mode (2026-12-05), through a gun feed built for that game: see
+[../OpenRaven/steamos/](../OpenRaven/steamos/README.md). Gaming Mode is not tested yet, and
+the general Linux path for other games (a virtual pointer through `/dev/uinput`, see
+[docs/steamos.md](docs/steamos.md)) has still not been run.
 
 **Independent project.** This is unofficial, fan-made software. It is not associated
 with, affiliated with, authorised by or endorsed by Playmaji (Polymega) or Sinden
@@ -34,7 +37,7 @@ double-click `PolymegaLightGun.exe`.
 | System-wide driver on Windows (border overlay, mouse, keys) | Played in a real game with a real gun (Open Raven, 2026-12-04 and 2026-12-05) |
 | Open Raven | Played with the gun on Windows 11, including the bright second mission, with the white frame and the 3% gap. See [docs/open-raven.md](docs/open-raven.md) |
 | Frame colours other than white | Experimental. Blue failed on the real camera |
-| Linux / SteamOS | Written, not run |
+| Linux / SteamOS | Open Raven: played in Desktop Mode on a docked Steam Deck ([details](../OpenRaven/steamos/README.md)); Gaming Mode not yet. Other games (virtual pointer): written, not run |
 
 ## What the gun is, as the PC sees it
 
