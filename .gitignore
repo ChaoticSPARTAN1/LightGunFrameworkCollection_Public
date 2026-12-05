@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+dist/
+tools-local/
+backups/
+captures/
+calibration*.json
+.venv/
+*.local.*

@@ -1,0 +1,22 @@
+# raw captures: camera frames show your room and logs name your device. Never commit them.
+captures/
+# per-gun, per-screen calibration
+calibration*.json
+# older builds kept locally
+backups/
+# generated
+release/
+__pycache__/
+*.pyc
+.venv/
+pmgun-driver.log
+*.avi
+# local word list for a pre-release scan
+.release-private-terms.txt
+
+# local helper scripts with machine-specific paths
+*.local.bat
+
+# packaged app and PyInstaller work files
+dist/
+build/

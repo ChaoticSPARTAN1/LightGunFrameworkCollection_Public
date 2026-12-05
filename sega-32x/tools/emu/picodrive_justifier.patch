@@ -1,0 +1,55 @@
+--- a/platform/libretro/libretro.c
++++ b/platform/libretro/libretro.c
+@@ -1824,6 +1824,8 @@
+       return PICO_INPUT_PAD_4WAY;
+    if (strcmp(name, "None") == 0)
+       return PICO_INPUT_NOTHING;
++   if (strcmp(name, "justifier") == 0)
++      return PICO_INPUT_JUSTIFIER;
+ 
+    if (log_cb)
+       log_cb(RETRO_LOG_WARN, "invalid picodrive_input: '%s'\n", name);
+@@ -2405,6 +2407,33 @@
+ 	 if (input[pad] & (1 << i))
+ 	     PicoIn.pad[pad] |= retro_pico_map[i];
+ 
++   if (port_type[1] == PICO_INPUT_JUSTIFIER) {
++      // Konami Justifier (blue gun) in port 2, driven by RETRO_DEVICE_LIGHTGUN
++      // on libretro port 1. SCREEN_X/Y are -0x8000..0x7fff across the picture.
++      int gx = input_state_cb(1, RETRO_DEVICE_LIGHTGUN, 0,
++            RETRO_DEVICE_ID_LIGHTGUN_SCREEN_X);
++      int gy = input_state_cb(1, RETRO_DEVICE_LIGHTGUN, 0,
++            RETRO_DEVICE_ID_LIGHTGUN_SCREEN_Y);
++      gx = ((gx + 0x8000) * 320) >> 16; // 0..319
++      gy = ((gy + 0x8000) * 224) >> 16; // 0..223
++      // PicoPortUpdate() adds the delta of mouse[] to mouseInt[]; preset the
++      // internal copy too so the position is absolute, whatever the old state
++      PicoIn.mouse[0] = PicoIn.mouseInt[0] = PicoIn.mouseInt[2] = gx;
++      PicoIn.mouse[1] = PicoIn.mouseInt[1] = PicoIn.mouseInt[3] = gy;
++      // offscreen: move the trigger line out of the frame, gun sees nothing
++      PicoIn.gunx = 0;
++      PicoIn.guny = input_state_cb(1, RETRO_DEVICE_LIGHTGUN, 0,
++            RETRO_DEVICE_ID_LIGHTGUN_IS_OFFSCREEN) ? 0x4000 : 0;
++      // buttons as read by read_pad_justifier: trigger = A, start = START
++      PicoIn.pad[1] = 0;
++      if (input_state_cb(1, RETRO_DEVICE_LIGHTGUN, 0,
++            RETRO_DEVICE_ID_LIGHTGUN_TRIGGER))
++         PicoIn.pad[1] |= 1 << GBTN_A;
++      if (input_state_cb(1, RETRO_DEVICE_LIGHTGUN, 0,
++            RETRO_DEVICE_ID_LIGHTGUN_START))
++         PicoIn.pad[1] |= 1 << GBTN_START;
++   }
++
+    if (PicoIn.AHW == PAHW_PICO) {
+        uint16_t ev = input[0] &
+              ((1 << RETRO_DEVICE_ID_JOYPAD_L) | (1 << RETRO_DEVICE_ID_JOYPAD_R) |
+--- a/platform/libretro/libretro_core_options.h
++++ b/platform/libretro/libretro_core_options.h
+@@ -349,6 +349,7 @@
+       {
+          { "3 button pad", "3 Button Pad" },
+          { "6 button pad", "6 Button Pad" },
++         { "justifier", "Konami Justifier" },
+          { "None", NULL },
+          { NULL, NULL },
+       },

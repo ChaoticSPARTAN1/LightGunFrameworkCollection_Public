@@ -1,0 +1,7 @@
+* -text
+*.nes binary
+*.32x binary
+*.png binary
+*.gif binary
+*.ico binary
+*.mp4 binary

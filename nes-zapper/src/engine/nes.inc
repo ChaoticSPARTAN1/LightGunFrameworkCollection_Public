@@ -1,0 +1,24 @@
+; NES hardware registers and constants.
+PPUCTRL   = $2000
+PPUMASK   = $2001
+PPUSTATUS = $2002
+OAMADDR   = $2003
+PPUSCROLL = $2005
+PPUADDR   = $2006
+PPUDATA   = $2007
+OAMDMA    = $4014
+APUSTATUS = $4015
+JOY1      = $4016
+JOY2      = $4017
+
+BTN_A      = $80
+BTN_B      = $40
+BTN_SELECT = $20
+BTN_START  = $10
+BTN_UP     = $08
+BTN_DOWN   = $04
+BTN_LEFT   = $02
+BTN_RIGHT  = $01
+
+SPR_HFLIP = $40
+SPR_VFLIP = $80

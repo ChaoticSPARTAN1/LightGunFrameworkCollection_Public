@@ -1,0 +1,12 @@
+{
+ "nes": {
+  "file": "zapper_demo.nes",
+  "bytes": 65552,
+  "sha256": "495c84ea68748598f95f76225b80914560ce5c45de5c54bbfa2298c958bf5a53"
+ },
+ "s32x": {
+  "file": "justifier_demo.32x",
+  "bytes": 4194304,
+  "sha256": "9145b757ae27711f132605cb871ffbc8ce51073565305275d325618dc3890155"
+ }
+}

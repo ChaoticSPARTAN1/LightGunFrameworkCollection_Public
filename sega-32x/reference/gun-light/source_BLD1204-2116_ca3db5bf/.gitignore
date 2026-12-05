@@ -1,0 +1,8 @@
+# Toolchain, emulator cores and the private 32X startup block live here.
+/tools-local/
+# Everything the build and the tests generate (ROM, objects, screenshots).
+/build/
+__pycache__/
+*.pyc
+# Dated copies of every ROM build (they carry the start-up block too).
+/backups/
