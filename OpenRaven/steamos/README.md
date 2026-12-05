@@ -3,8 +3,7 @@
 Everything that had to change to play [Open Raven](https://github.com/wuzzy450/OpenRaven)
 with the Polymega GC01 light gun on SteamOS (Steam Deck docked, Steam Machine), in one
 place. The same changes are offered to Open Raven as
-[pull request #26](https://github.com/wuzzy450/OpenRaven/pull/26) (a draft until Gaming
-Mode is confirmed). Until that is merged, this folder has what you need to apply them
+[pull request #26](https://github.com/wuzzy450/OpenRaven/pull/26). Until that is merged, this folder has what you need to apply them
 yourself.
 
 For how to set it up and play, read
@@ -17,7 +16,8 @@ This page is the record of what changed and why.
 |---|---|
 | Tested | Steam Deck OLED, SteamOS, docked to a 4K TV, Open Raven v1.1.4 + the patches here, **Desktop Mode**: gun detected, calibration, aim (accurate), trigger, reload, grenade, start, coin. A used gamepad takes player 2. Game without the gun unchanged |
 | Gaming Mode, first try | Calibration screen on the TV and calibration OK. A real Steam Controller joined as player 2 and aimed with its gyro. **The gun's aim and buttons did not reach the game:** about 16 s in, the gun's serial port was hung up (`[Errno 5] Input/output error`) |
-| Not yet tested | Gaming Mode gun play with the fix below; a Steam Machine |
+| Gaming Mode, with the fix below | **All checks pass.** Docked: calibration on the TV (mean error 21 px), the gun as player 1 (join, aim, trigger; camera 60 fps, no serial errors), a real Steam Controller (2nd gen) as player 2 with gyro aiming. Handheld, fresh start without the gun: the Deck's controls and gyro on player 1, 1280x800, 60 fps. The step-by-step setup is in [`../lightgun/polymega-gc01/steamos/README.md`](../lightgun/polymega-gc01/steamos/README.md#tested-setup-steam-deck-in-gaming-mode-step-by-step) |
+| Not yet tested | A Steam Machine |
 
 ## Gaming Mode: the serial port hang-up
 
@@ -115,5 +115,6 @@ Things `../../polymega-gc01/docs/steamos.md` listed as unknown, now known for a 
 | Does `python3 -m venv` + pip work? | Yes (Python 3.14). Pin numpy 2.4.4 / OpenCV 4.13.0: pip's default was OpenCV 5.1, which is untested |
 | Camera format | MJPEG 640x480 at 60 fps, once the driver asks for two capture buffers. With one buffer (fine on Windows) V4L2 delivers only 30 fps, which is what the first test ran at |
 | Virtual pointer through `/dev/uinput` | Not used. The gun feed replaced it |
-| Frame in Game Mode | Drawn by the game. Still to be confirmed in Gaming Mode |
+| Frame in Game Mode | Drawn by the game. Confirmed in Gaming Mode |
 | Calibration fit on a 4K TV | mean 73-84 px, worst 120-209 px of 3840 before the fine correction; aim felt accurate |
+| Game resolution in Gaming Mode | On the test TV, Gamescope gave the game 1280x720 and it ran at a steady 30 fps (handheld: 1280x800 at 60). Fine to play; not looked into yet |

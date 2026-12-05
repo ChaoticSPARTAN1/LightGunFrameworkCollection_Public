@@ -12,7 +12,7 @@ that is merged, they are kept here so they are always available in one place.
 |---|---|
 | Tested with | Open Raven v1.1.4 on Windows 11, one GC01 gun, a 3440x1440 monitor, Python 3.14 |
 | Works | Aim, fire, reload, grenade, start, coin, the F1 menu |
-| SteamOS | Played in Desktop Mode on a docked Steam Deck (2026-12-05); Gaming Mode not yet tested. It needs changes to Open Raven itself: see [`steamos/`](steamos/README.md) |
+| SteamOS | Played on a Steam Deck (2026-12-05) in Desktop Mode and in Gaming Mode: the gun as player 1 docked, a Steam Controller with gyro as player 2, and handheld without the gun unchanged. It needs changes to Open Raven itself: see [`steamos/`](steamos/README.md) |
 | Players | One gun, player 1 |
 
 ## What is in here
