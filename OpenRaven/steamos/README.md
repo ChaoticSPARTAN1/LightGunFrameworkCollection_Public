@@ -93,7 +93,7 @@ Things `../../polymega-gc01/docs/steamos.md` listed as unknown, now known for a 
 | Is `ftdi_sio` in the SteamOS kernel? | Yes. `/dev/ttyUSB0` appears |
 | Can the user open the serial port? | Yes on the test Deck, even without the udev rule, and the latency timer was already 1 ms. The rule is still installed by the set-up for machines where that differs |
 | Does `python3 -m venv` + pip work? | Yes (Python 3.14). Pin numpy 2.4.4 / OpenCV 4.13.0: pip's default was OpenCV 5.1, which is untested |
-| Camera format | 30 fps (Windows gets 60). Tracking held its lock (mostly 95-100%) |
+| Camera format | MJPEG 640x480 at 60 fps, once the driver asks for two capture buffers. With one buffer (fine on Windows) V4L2 delivers only 30 fps, which is what the first test ran at |
 | Virtual pointer through `/dev/uinput` | Not used. The gun feed replaced it |
 | Frame in Game Mode | Drawn by the game. Still to be confirmed in Gaming Mode |
 | Calibration fit on a 4K TV | mean 73-84 px, worst 120-209 px of 3840 before the fine correction; aim felt accurate |

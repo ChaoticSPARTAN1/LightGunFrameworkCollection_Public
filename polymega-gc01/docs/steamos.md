@@ -88,7 +88,7 @@ frame does not show in Game Mode there are two ways forward:
 | `ftdi_sio` missing from the SteamOS kernel | `--check` says the serial port was not found; `ls /dev/ttyUSB*` is empty | `sudo modprobe ftdi_sio`; if the module does not exist, the buttons need a user-space FTDI path (not written) |
 | `python3 -m venv` or pip unavailable | `setup.sh` stops at step 1 | Install Python packages another way (for example a distrobox) |
 | OpenCV picks the wrong camera | Demo shows the Deck's or another webcam | `--camera-index N` |
-| Camera opens at 30 fps YUY2 instead of 60 fps MJPEG | Status line shows about 30 fps | Note it; the format order in `pmgun/camera.py` is the knob |
+| Camera at 30 fps instead of 60 | Status line shows about 30 fps | Found and fixed 2026-12-05: the format was right (MJPEG), but one capture buffer halves the rate on V4L2. `pmgun/camera.py` now asks for two on Linux |
 | Virtual pointer not treated as a pointer | Driver runs, pointer does not move | `sudo libinput debug-events` shows what the device is seen as |
 | Pointer mapped across the wrong area with two screens | Aim scaled or shifted | One screen only, or `--monitor` / `--rect` |
 | Frame windows not click-through or not on top under Wayland | Clicks land on the frame, or frame hidden | Use an X11 session |
