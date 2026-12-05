@@ -117,4 +117,4 @@ Things `../../polymega-gc01/docs/steamos.md` listed as unknown, now known for a 
 | Virtual pointer through `/dev/uinput` | Not used. The gun feed replaced it |
 | Frame in Game Mode | Drawn by the game. Confirmed in Gaming Mode |
 | Calibration fit on a 4K TV | mean 73-84 px, worst 120-209 px of 3840 before the fine correction; aim felt accurate |
-| Game resolution in Gaming Mode | On the test TV, Gamescope gave the game 1280x720 and it ran at a steady 30 fps (handheld: 1280x800 at 60). Fine to play; not looked into yet |
+| Game resolution in Gaming Mode | With a Steam Deck docked to a 4K TV, Gamescope gave the game 1280x720 at a steady 30 fps (handheld: 1280x800 at 60). Fine to play. This is specific to that Deck + 4K TV setup, not a SteamOS limit: other machines, TVs and display settings may well allow a higher resolution or frame rate, and are open to experiment |
