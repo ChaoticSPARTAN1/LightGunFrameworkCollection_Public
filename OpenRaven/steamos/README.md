@@ -16,7 +16,27 @@ This page is the record of what changed and why.
 | | |
 |---|---|
 | Tested | Steam Deck OLED, SteamOS, docked to a 4K TV, Open Raven v1.1.4 + the patches here, **Desktop Mode**: gun detected, calibration, aim (accurate), trigger, reload, grenade, start, coin. A used gamepad takes player 2. Game without the gun unchanged |
-| Not yet tested | **Gaming Mode** with the gun; a real Steam Controller's gyro on player 2; a Steam Machine |
+| Gaming Mode, first try | Calibration screen on the TV and calibration OK. A real Steam Controller joined as player 2 and aimed with its gyro. **The gun's aim and buttons did not reach the game:** about 16 s in, the gun's serial port was hung up (`[Errno 5] Input/output error`) |
+| Not yet tested | Gaming Mode gun play with the fix below; a Steam Machine |
+
+## Gaming Mode: the serial port hang-up
+
+In Gaming Mode a Wine/Proton program was running next to the game. Wine scans the serial
+ports at start-up and opens each one without `O_NOCTTY`. A program in its own session that
+does that makes the port its controlling terminal; when it exits, the kernel hangs the port
+up, and every later read by the gun driver fails with `EIO`. The camera kept aiming, but no
+button reached the game, so player 1 never joined and no crosshair appeared. Reproduced on
+the Deck with a few lines of Python doing the same open from a `setsid` child.
+
+Fix, in `pmgun/serialport.py` and `pmgun/gunlink.py` (both copies of the add-on here):
+
+- The driver locks the port for itself (`TIOCEXCL`): other programs' opens now fail with
+  `EBUSY` and cannot hang it up.
+- If the port fails anyway (USB hiccup, gun replugged), the driver releases the buttons and
+  reopens it every half second; `driver.log` shows `(reopened Nx)`.
+
+Both were tested with the real gun: with the lock, the scan is refused and polling carries on;
+with the lock removed on purpose, the hang-up happens and the driver is back within a second.
 
 ## Why Windows' way does not carry over
 
